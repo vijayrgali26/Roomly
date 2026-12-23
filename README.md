@@ -40,4 +40,5 @@ start Apache and MySQL, import `schema.sql`, then open:
 http://localhost/Internshala_Project/
 ```
 
-Update `api/db.php` if MySQL uses credentials other than `root` with an empty password.
+The XAMPP MariaDB setup used here runs on port `3307`. Update `api/db.php`
+if MySQL uses different host, port or credentials.

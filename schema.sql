@@ -74,11 +74,27 @@ INSERT IGNORE INTO properties (id, name, city, area, price, gender, rating, imag
    'https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=900&q=85',
    'A friendly student home in Kothrud with practical common areas.');
 
-INSERT INTO property_amenities (property_id, amenity_id)
+INSERT IGNORE INTO property_amenities (property_id, amenity_id)
 SELECT p.id, a.id FROM properties p JOIN amenities a
 WHERE (p.id IN (1,4) AND a.name IN ('Wi-Fi','Meals','AC','Laundry','CCTV','Housekeeping'))
    OR (p.id IN (2,5) AND a.name IN ('Wi-Fi','Meals','Laundry','Gym','Study lounge','Power backup'))
    OR (p.id IN (3,6) AND a.name IN ('Wi-Fi','Meals','Laundry','CCTV','Housekeeping','Common room'));
 
+DELETE FROM property_gallery;
+
 INSERT INTO property_gallery (property_id, image_url)
 SELECT id, image FROM properties;
+
+INSERT INTO property_gallery (property_id, image_url) VALUES
+  (1, 'https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?auto=format&fit=crop&w=700&q=85'),
+  (1, 'https://images.unsplash.com/photo-1560185008-b033106af5c3?auto=format&fit=crop&w=700&q=85'),
+  (2, 'https://images.unsplash.com/photo-1567767292278-a4f21aa2d36e?auto=format&fit=crop&w=700&q=85'),
+  (2, 'https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=700&q=85'),
+  (3, 'https://images.unsplash.com/photo-1560185007-5f0bb1866cab?auto=format&fit=crop&w=700&q=85'),
+  (3, 'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=700&q=85'),
+  (4, 'https://images.unsplash.com/photo-1560185009-5bf9f2849488?auto=format&fit=crop&w=700&q=85'),
+  (4, 'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=700&q=85'),
+  (5, 'https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=700&q=85'),
+  (5, 'https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?auto=format&fit=crop&w=700&q=85'),
+  (6, 'https://images.unsplash.com/photo-1560185008-b033106af5c3?auto=format&fit=crop&w=700&q=85'),
+  (6, 'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=700&q=85');

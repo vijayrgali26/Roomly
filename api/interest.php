@@ -3,9 +3,16 @@ session_start();
 require_once __DIR__ . "/db.php";
 
 $method = $_SERVER["REQUEST_METHOD"];
-$input = json_decode(file_get_contents("php://input"), true) ?: [];
+$rawInput = file_get_contents("php://input");
+$input = json_decode($rawInput, true) ?: [];
+if (!$input) {
+    parse_str($rawInput, $input);
+}
+if (!$input) {
+    $input = $_POST;
+}
 $userId = (int) ($input["user_id"] ?? ($_SESSION["user"]["id"] ?? 0));
-$propertyId = (int) ($input["property_id"] ?? 0);
+$propertyId = (int) ($input["property_id"] ?? ($_GET["property_id"] ?? 0));
 
 if ($method === "GET") {
     if ($userId < 1) {

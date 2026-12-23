@@ -4,7 +4,7 @@ require_once __DIR__ . "/db.php";
 
 $method = $_SERVER["REQUEST_METHOD"];
 if ($method === "POST") {
-    $input = json_decode(file_get_contents("php://input"), true) ?: [];
+    $input = json_decode(file_get_contents("php://input"), true) ?: $_POST;
     $action = $input["action"] ?? "login";
 
     if ($action === "signup") {

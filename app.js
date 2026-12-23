@@ -322,13 +322,13 @@ document.querySelector("#authForm").addEventListener("submit", event => {
   if (!email || password.length < 6) return;
   fetch("api/auth.php", {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
       action: name ? "signup" : "login",
       name,
       email,
       password
-    })
+    }).toString()
   })
     .then(async response => {
       const result = await response.json();
