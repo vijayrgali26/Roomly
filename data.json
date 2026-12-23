@@ -1,0 +1,104 @@
+[
+  {
+    "id": 1,
+    "name": "The Green House",
+    "city": "Pune",
+    "area": "Baner",
+    "price": 9800,
+    "gender": "Girls",
+    "rating": 4.8,
+    "image": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=85",
+    "gallery": [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?auto=format&fit=crop&w=700&q=85",
+      "https://images.unsplash.com/photo-1560185008-b033106af5c3?auto=format&fit=crop&w=700&q=85"
+    ],
+    "amenities": ["Wi-Fi", "Meals", "AC", "Laundry", "Power backup", "Housekeeping"],
+    "description": "A calm, thoughtfully designed home for students close to Pune's major colleges and tech parks. The Green House offers spacious rooms, nutritious meals and a friendly community."
+  },
+  {
+    "id": 2,
+    "name": "Urban Nest",
+    "city": "Bangalore",
+    "area": "Koramangala",
+    "price": 12500,
+    "gender": "Co-living",
+    "rating": 4.7,
+    "image": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=85",
+    "gallery": [
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1567767292278-a4f21aa2d36e?auto=format&fit=crop&w=700&q=85",
+      "https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=700&q=85"
+    ],
+    "amenities": ["Wi-Fi", "Meals", "Gym", "Laundry", "Power backup", "Study lounge"],
+    "description": "Modern co-living in the heart of Koramangala with flexible rooms, fast internet and plenty of shared spaces to study, work or unwind."
+  },
+  {
+    "id": 3,
+    "name": "Campus Corner",
+    "city": "Delhi",
+    "area": "North Campus",
+    "price": 8500,
+    "gender": "Boys",
+    "rating": 4.6,
+    "image": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=85",
+    "gallery": [
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1560185007-5f0bb1866cab?auto=format&fit=crop&w=700&q=85",
+      "https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=700&q=85"
+    ],
+    "amenities": ["Wi-Fi", "Meals", "Laundry", "CCTV", "Housekeeping", "Common room"],
+    "description": "A lively and affordable PG minutes from North Campus. Students enjoy homestyle food, secure access and easy metro connectivity."
+  },
+  {
+    "id": 4,
+    "name": "Sunrise Living",
+    "city": "Mumbai",
+    "area": "Andheri",
+    "price": 14500,
+    "gender": "Girls",
+    "rating": 4.9,
+    "image": "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=85",
+    "gallery": [
+      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1560185009-5bf9f2849488?auto=format&fit=crop&w=700&q=85",
+      "https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=700&q=85"
+    ],
+    "amenities": ["Wi-Fi", "AC", "Laundry", "CCTV", "Meals", "Housekeeping"],
+    "description": "Premium accommodation for students and young professionals near Andheri West. Every room includes a comfortable study zone and modern storage."
+  },
+  {
+    "id": 5,
+    "name": "The Study Space",
+    "city": "Hyderabad",
+    "area": "Gachibowli",
+    "price": 10200,
+    "gender": "Boys",
+    "rating": 4.5,
+    "image": "https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?auto=format&fit=crop&w=900&q=85",
+    "gallery": [
+      "https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=700&q=85",
+      "https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?auto=format&fit=crop&w=700&q=85"
+    ],
+    "amenities": ["Wi-Fi", "Study lounge", "Meals", "Laundry", "Power backup", "CCTV"],
+    "description": "Built around focus and convenience, The Study Space combines quiet rooms, dedicated work areas and easy access to Gachibowli campuses."
+  },
+  {
+    "id": 6,
+    "name": "Casa Student",
+    "city": "Pune",
+    "area": "Kothrud",
+    "price": 7800,
+    "gender": "Co-living",
+    "rating": 4.4,
+    "image": "https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=900&q=85",
+    "gallery": [
+      "https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1560185008-b033106af5c3?auto=format&fit=crop&w=700&q=85",
+      "https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=700&q=85"
+    ],
+    "amenities": ["Wi-Fi", "Meals", "Laundry", "Common room", "Housekeeping", "CCTV"],
+    "description": "A friendly and practical student home in Kothrud with generous common areas, daily housekeeping and convenient public transport."
+  }
+]

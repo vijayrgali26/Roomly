@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roomly — Student accommodation</title>
+  <meta name="description" content="Find verified student accommodation near your campus.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="#/" aria-label="Roomly home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span>roomly</span>
+      </a>
+      <button class="menu-button" id="menuButton" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a class="active" href="#/">Explore</a>
+        <a href="#/shortlist">Shortlist <span class="count-badge" id="shortlistCount">0</span></a>
+        <button class="nav-login" id="loginButton" type="button">Log in</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+
+  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="auth-modal">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">&times;</button>
+      <div class="auth-icon" aria-hidden="true">
+        <span class="brand-mark small"><span></span><span></span></span>
+      </div>
+      <h2 id="modalTitle">Welcome to Roomly</h2>
+      <p id="modalSubtitle">Log in to save properties and see all your favourites.</p>
+      <form id="authForm">
+        <label>Name <span id="nameLabel">(optional)</span>
+          <input id="authName" type="text" autocomplete="name" placeholder="Your name">
+        </label>
+        <label>Email
+          <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label>Password
+          <input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required>
+        </label>
+        <button class="primary-button full" type="submit">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
