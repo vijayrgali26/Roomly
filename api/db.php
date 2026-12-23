@@ -2,11 +2,16 @@
 header("Content-Type: application/json");
 header("Access-Control-Allow-Origin: *");
 
-$host = "127.0.0.1";
-$port = "3307";
-$database = "roomly";
-$username = "root";
-$password = "";
+$config = __DIR__ . "/config.php";
+if (is_file($config)) {
+    require $config;
+} else {
+    $host = "127.0.0.1";
+    $port = "3307";
+    $database = "roomly";
+    $username = "root";
+    $password = "";
+}
 
 try {
     $pdo = new PDO(

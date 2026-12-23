@@ -42,3 +42,12 @@ http://localhost/Internshala_Project/
 
 The XAMPP MariaDB setup used here runs on port `3307`. Update `api/db.php`
 if MySQL uses different host, port or credentials.
+
+## InfinityFree deployment
+
+1. Create a MySQL database in the InfinityFree control panel.
+2. Import `schema.sql` in phpMyAdmin.
+3. Copy `api/config.example.php` to `api/config.php`.
+4. Enter the hosting database host, port, database name, username and password.
+5. Upload the project files to `htdocs`.
+6. Open `https://YOUR-SUBDOMAIN.infinityfreeapp.com/`.
