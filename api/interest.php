@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . "/session.php";
 require_once __DIR__ . "/db.php";
 
 $method = $_SERVER["REQUEST_METHOD"];
@@ -11,7 +11,7 @@ if (!$input) {
 if (!$input) {
     $input = $_POST;
 }
-$userId = (int) ($input["user_id"] ?? ($_SESSION["user"]["id"] ?? 0));
+$userId = (int) ($_SESSION["user"]["id"] ?? 0);
 $propertyId = (int) ($input["property_id"] ?? ($_GET["property_id"] ?? 0));
 
 if ($method === "GET") {
@@ -31,6 +31,11 @@ if ($method === "GET") {
 }
 
 if ($userId < 1 || $propertyId < 1) {
+    if ($userId < 1) {
+        http_response_code(401);
+        echo json_encode(["error" => "Log in to sync your shortlist"]);
+        exit;
+    }
     http_response_code(400);
     echo json_encode(["error" => "user_id and property_id are required"]);
     exit;

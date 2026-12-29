@@ -1,53 +1,62 @@
-# Roomly — Student Accommodation Website
+# Roomly 2.0 - Find Your Space. Feel at Home.
 
-A responsive full-stack project for discovering, filtering and shortlisting student PG and co-living properties.
+Roomly is a student accommodation discovery platform. Its first upgrade stage
+adds database-backed search, expanded property metadata, pagination and a more
+complete responsive landing page while retaining the existing property records.
 
-## Run locally
+## Current features
 
-For the frontend-only fallback:
+- Search by property name, city, locality, landmark and address
+- Filter monthly rent, gender accommodation, property type and room sharing
+- Filter AC, food, furnishing, available/full status and amenities
+- Sort by rent, rating or dated listings; paginate results
+- Open property details, galleries, facilities and explicit unknown-information states
+- See popular locations derived from actual property records
+- Save shortlist items locally or to MySQL for authenticated users via their PHP session
+- Responsive landing page with top-rated homes, owner CTA and honest empty states
+- PHP sessions use HttpOnly and SameSite=Lax cookies; passwords use password_hash()
+- Prepared statements and validated search parameters
 
-```powershell
-python -m http.server 8000
-```
+Property fields without source data remain unspecified. The system does not mark
+properties verified or available, or invent deposits, room options, reviews or
+testimonials.
 
-Then visit `http://localhost:8000`.
+## Local XAMPP setup
 
-## Included
+1. Start Apache and MariaDB.
+2. Import `schema.sql` for a fresh database.
+3. For an existing Roomly database, run migrations in order:
+   `database/migrations/001_roomly_search.sql`, then
+   `database/migrations/002_roomly_search_flags.sql`.
+4. Configure `api/config.php` with the local database connection.
+5. Place the project under XAMPP `htdocs` and open
+   `http://localhost/Internshala_Project/`.
 
-- Responsive property listing and property detail views
-- City, budget and gender filters
-- Dynamic shortlist stored in browser storage
-- Login account simulation
-- AJAX-style loading and instant UI updates
-- Database-backed PHP API
-- PHP session authentication
-- React property-card component
-- MySQL schema in `schema.sql`
-- PHP API starter in `api/`
+The development MariaDB instance used during implementation runs on port `3307`.
+Never commit database credentials; `api/config.php` is ignored by Git.
 
-## Database setup
+## Search API
 
-Import `schema.sql` in phpMyAdmin or MySQL:
+`GET api/properties.php` supports `q`, `city`, `gender`, `property_type`,
+`sharing`, `min_price`, `max_price`, `ac`, `food`, `furnished`, `availability`,
+`amenities[]`, `sort`, `page` and `per_page`.
 
-```sql
-mysql -u root -p < schema.sql
-```
+Property types and room options are searchable when those details have been
+entered for a property. Existing records keep unknown data as unknown until an
+owner supplies it.
 
-For the PHP and MySQL version, place the project in the XAMPP `htdocs` directory,
-start Apache and MySQL, import `schema.sql`, then open:
+## Next implementation stages
 
-```text
-http://localhost/Internshala_Project/
-```
-
-The XAMPP MariaDB setup used here runs on port `3307`. Update `api/db.php`
-if MySQL uses different host, port or credentials.
+Booking and visit management; reviews; expense calculator; student, owner and
+admin dashboards with role-based access; roommate matching and messaging;
+property verification; map-based nearby places; and database-grounded Roomly
+Assistant recommendations. These workflows are not complete yet.
 
 ## InfinityFree deployment
 
 1. Create a MySQL database in the InfinityFree control panel.
 2. Import `schema.sql` in phpMyAdmin.
-3. Copy `api/config.example.php` to `api/config.php`.
-4. Enter the hosting database host, port, database name, username and password.
-5. Upload the project files to `htdocs`.
-6. Open `https://YOUR-SUBDOMAIN.infinityfreeapp.com/`.
+3. Copy `api/config.example.php` to `api/config.php` and enter the hosting
+   database details.
+4. Upload the project files to `htdocs`.
+5. Open the assigned subdomain. A live hosting URL still needs to be configured.

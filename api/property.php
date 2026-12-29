@@ -17,6 +17,24 @@ if (!$property) {
     exit;
 }
 
+$details = $pdo->prepare(
+    "SELECT property_type, security_deposit, furnished_status, food_available, ac_available,
+            availability_status, full_address, landmark, latitude, longitude,
+            verification_status
+     FROM property_details WHERE property_id = ?"
+);
+$details->execute([$id]);
+$property = array_merge($property, $details->fetch(PDO::FETCH_ASSOC) ?: []);
+
+$rooms = $pdo->prepare(
+    "SELECT sharing_type, monthly_rent, has_ac, available_beds
+     FROM property_room_options
+     WHERE property_id = ?
+     ORDER BY monthly_rent IS NULL, monthly_rent ASC"
+);
+$rooms->execute([$id]);
+$property["room_options"] = $rooms->fetchAll(PDO::FETCH_ASSOC);
+
 $amenities = $pdo->prepare(
     "SELECT a.name FROM amenities a
      JOIN property_amenities pa ON pa.amenity_id = a.id

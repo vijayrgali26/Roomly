@@ -25,7 +25,8 @@ CREATE TABLE IF NOT EXISTS property_gallery (
   id INT AUTO_INCREMENT PRIMARY KEY,
   property_id INT NOT NULL,
   image_url VARCHAR(500) NOT NULL,
-  FOREIGN KEY (property_id) REFERENCES properties(id) ON DELETE CASCADE
+  FOREIGN KEY (property_id) REFERENCES properties(id) ON DELETE CASCADE,
+  INDEX idx_property_gallery_property (property_id)
 );
 
 CREATE TABLE IF NOT EXISTS amenities (
@@ -48,6 +49,48 @@ CREATE TABLE IF NOT EXISTS interested_users (
   PRIMARY KEY (user_id, property_id),
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   FOREIGN KEY (property_id) REFERENCES properties(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS property_details (
+  property_id INT PRIMARY KEY,
+  property_type VARCHAR(30) NOT NULL DEFAULT 'other',
+  security_deposit DECIMAL(10,2) NULL,
+  furnished_status ENUM('furnished', 'unfurnished', 'unknown') NOT NULL DEFAULT 'unknown',
+  food_available TINYINT(1) NULL,
+  ac_available TINYINT(1) NULL,
+  availability_status ENUM('available', 'full', 'unknown') NOT NULL DEFAULT 'unknown',
+  full_address VARCHAR(500) NULL,
+  landmark VARCHAR(180) NULL,
+  latitude DECIMAL(10,7) NULL,
+  longitude DECIMAL(10,7) NULL,
+  created_at DATETIME NULL,
+  verification_status ENUM('unverified', 'pending', 'verified', 'rejected') NOT NULL DEFAULT 'unverified',
+  FOREIGN KEY (property_id) REFERENCES properties(id) ON DELETE CASCADE,
+  INDEX idx_property_details_type_availability (property_type, availability_status),
+  INDEX idx_property_details_created (created_at)
+);
+
+CREATE TABLE IF NOT EXISTS property_room_options (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  property_id INT NOT NULL,
+  sharing_type ENUM('single', 'double', 'triple', 'dormitory') NOT NULL,
+  monthly_rent DECIMAL(10,2) NULL,
+  has_ac TINYINT(1) NULL,
+  available_beds SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (property_id) REFERENCES properties(id) ON DELETE CASCADE,
+  INDEX idx_room_option_search (sharing_type, has_ac, available_beds),
+  INDEX idx_room_option_property (property_id)
+);
+
+CREATE TABLE IF NOT EXISTS user_roles (
+  user_id INT NOT NULL,
+  role ENUM('student', 'owner', 'admin') NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id, role),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  INDEX idx_user_roles_role (role)
 );
 
 INSERT IGNORE INTO amenities (name) VALUES
@@ -80,21 +123,47 @@ WHERE (p.id IN (1,4) AND a.name IN ('Wi-Fi','Meals','AC','Laundry','CCTV','House
    OR (p.id IN (2,5) AND a.name IN ('Wi-Fi','Meals','Laundry','Gym','Study lounge','Power backup'))
    OR (p.id IN (3,6) AND a.name IN ('Wi-Fi','Meals','Laundry','CCTV','Housekeeping','Common room'));
 
-DELETE FROM property_gallery;
+INSERT INTO property_gallery (property_id, image_url)
+SELECT p.id, p.image FROM properties p
+WHERE p.image IS NOT NULL AND NOT EXISTS (
+  SELECT 1 FROM property_gallery pg
+  WHERE pg.property_id = p.id AND pg.image_url = p.image
+);
 
 INSERT INTO property_gallery (property_id, image_url)
-SELECT id, image FROM properties;
+SELECT candidates.property_id, candidates.image_url
+FROM (
+  SELECT 1 AS property_id, 'https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?auto=format&fit=crop&w=700&q=85' AS image_url
+  UNION ALL SELECT 1, 'https://images.unsplash.com/photo-1560185008-b033106af5c3?auto=format&fit=crop&w=700&q=85'
+  UNION ALL SELECT 2, 'https://images.unsplash.com/photo-1567767292278-a4f21aa2d36e?auto=format&fit=crop&w=700&q=85'
+  UNION ALL SELECT 2, 'https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=700&q=85'
+  UNION ALL SELECT 3, 'https://images.unsplash.com/photo-1560185007-5f0bb1866cab?auto=format&fit=crop&w=700&q=85'
+  UNION ALL SELECT 3, 'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=700&q=85'
+  UNION ALL SELECT 4, 'https://images.unsplash.com/photo-1560185009-5bf9f2849488?auto=format&fit=crop&w=700&q=85'
+  UNION ALL SELECT 4, 'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=700&q=85'
+  UNION ALL SELECT 5, 'https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=700&q=85'
+  UNION ALL SELECT 5, 'https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?auto=format&fit=crop&w=700&q=85'
+  UNION ALL SELECT 6, 'https://images.unsplash.com/photo-1560185008-b033106af5c3?auto=format&fit=crop&w=700&q=85'
+  UNION ALL SELECT 6, 'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=700&q=85'
+) candidates
+JOIN properties p ON p.id = candidates.property_id
+WHERE NOT EXISTS (
+  SELECT 1 FROM property_gallery pg
+  WHERE pg.property_id = candidates.property_id
+    AND pg.image_url = candidates.image_url
+);
 
-INSERT INTO property_gallery (property_id, image_url) VALUES
-  (1, 'https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?auto=format&fit=crop&w=700&q=85'),
-  (1, 'https://images.unsplash.com/photo-1560185008-b033106af5c3?auto=format&fit=crop&w=700&q=85'),
-  (2, 'https://images.unsplash.com/photo-1567767292278-a4f21aa2d36e?auto=format&fit=crop&w=700&q=85'),
-  (2, 'https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=700&q=85'),
-  (3, 'https://images.unsplash.com/photo-1560185007-5f0bb1866cab?auto=format&fit=crop&w=700&q=85'),
-  (3, 'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=700&q=85'),
-  (4, 'https://images.unsplash.com/photo-1560185009-5bf9f2849488?auto=format&fit=crop&w=700&q=85'),
-  (4, 'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=700&q=85'),
-  (5, 'https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=700&q=85'),
-  (5, 'https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?auto=format&fit=crop&w=700&q=85'),
-  (6, 'https://images.unsplash.com/photo-1560185008-b033106af5c3?auto=format&fit=crop&w=700&q=85'),
-  (6, 'https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=700&q=85');
+INSERT IGNORE INTO property_details (property_id)
+SELECT id FROM properties;
+
+UPDATE property_details d
+JOIN property_amenities pa ON pa.property_id = d.property_id
+JOIN amenities a ON a.id = pa.amenity_id
+SET d.food_available = 1
+WHERE a.name = 'Meals' AND d.food_available IS NULL;
+
+UPDATE property_details d
+JOIN property_amenities pa ON pa.property_id = d.property_id
+JOIN amenities a ON a.id = pa.amenity_id
+SET d.ac_available = 1
+WHERE a.name = 'AC' AND d.ac_available IS NULL;

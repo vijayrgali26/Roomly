@@ -1,6 +1,5 @@
 <?php
 header("Content-Type: application/json");
-header("Access-Control-Allow-Origin: *");
 
 $config = __DIR__ . "/config.php";
 if (is_file($config)) {

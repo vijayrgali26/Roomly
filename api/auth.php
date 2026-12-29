@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . "/session.php";
 require_once __DIR__ . "/db.php";
 
 $method = $_SERVER["REQUEST_METHOD"];
@@ -41,6 +41,7 @@ if ($method === "POST") {
         $user = ["id" => (int) $record["id"], "name" => $record["name"], "email" => $record["email"]];
     }
     $_SESSION["user"] = $user;
+    session_regenerate_id(true);
     echo json_encode(["success" => true, "user" => $user]);
 } elseif ($method === "GET") {
     echo json_encode(["user" => $_SESSION["user"] ?? null]);

@@ -1,38 +1,41 @@
-# Roomly Project Report
+# Roomly 2.0 Project Report
 
-## Overview
+## Introduction
 
-Roomly is a responsive student accommodation platform for browsing PG and co-living
-properties. It provides property search, filters, detail pages, shortlisting, and user
-authentication.
+Roomly helps students discover student-friendly PG and co-living accommodation
+by searching real property records, comparing available details and saving
+places they may want to consider.
 
-## Approach
+## Implemented foundation
 
-The frontend is built with HTML, CSS and JavaScript. PHP APIs connect the browser to
-MySQL for property and user data. JavaScript Fetch requests provide AJAX-style updates
-without reloading the page. React 18 renders the property-listing card feature as a
-component. The browser stores a shortlist fallback, while authenticated PHP sessions
-and the `interested_users` table provide server-side shortlist persistence.
+The existing HTML, CSS, JavaScript, PHP and MySQL application has been extended
+instead of replaced. Property search now supports text across property name,
+city, locality, landmark and address; rent range; accommodation and gender
+filters; room options; AC and food availability; furnishing; amenities;
+availability; sorting; and pagination. All result filters query MySQL through
+prepared PHP statements.
 
-## Database
+The additive search migration adds property details, room-option metadata and
+user role assignments without deleting existing property/gallery data.
+Unprovided fields stay unknown. Verification labels appear only for a property
+whose database status is `verified`.
 
-The normalized schema includes users, properties, amenities, property_amenities,
-property_gallery and interested_users. Foreign keys and junction-table primary keys
-prevent duplicate or orphaned relationships.
+## Existing features retained
 
-## Features
+- Responsive property listings and detail pages
+- Property image galleries and amenities
+- City/gender/budget filtering, expanded by the search API
+- Shortlist and PHP password-hash authentication
+- React-rendered property cards and Fetch-based updates
 
-- Responsive listing and detail layouts
-- City, budget and gender filters
-- Property galleries and amenity lists
-- Sign-up and login through PHP sessions
-- Add/remove shortlist actions through AJAX
-- Loading and success/error feedback
+## Technology
 
-## Run Instructions
+HTML, CSS, JavaScript, React, PHP REST-style endpoints, PDO and MySQL/MariaDB.
 
-1. Start Apache and MySQL.
-2. Import `schema.sql`.
-3. Place the project in the web server document root.
-4. Update `api/db.php` for local database credentials.
-5. Open the project URL.
+## Remaining release stages
+
+Booking and visits, reviews, cost calculator, role-protected student/owner/admin
+dashboards, roommate matching and messaging, property verification workflows,
+Leaflet/OpenStreetMap nearby places, and database-grounded assistant
+recommendations remain future work. The InfinityFree package is prepared, but a
+live hosting account/database and public project URL have not been configured.
